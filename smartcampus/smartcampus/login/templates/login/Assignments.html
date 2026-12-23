@@ -1,0 +1,161 @@
+
+{% extends 'login/base.html' %}
+
+{% block title %}Assignments | SmartCampus{% endblock %}
+{% block page_heading %}Assignments{% endblock %}
+
+{% block content %}
+
+<div class="welcome-panel">
+    <div>
+        <h1>My Assignments</h1>
+        <p>View your coursework, deadlines and submission status.</p>
+    </div>
+</div>
+
+<!-- Assignment Summary -->
+<div class="assignment-summary">
+
+    <div class="assignment-stat">
+        <span>Total Assignments</span>
+        <h2>5</h2>
+    </div>
+
+    <div class="assignment-stat">
+        <span>Submitted</span>
+        <h2 class="green-text">2</h2>
+    </div>
+
+    <div class="assignment-stat">
+        <span>Pending</span>
+        <h2 class="orange-text">2</h2>
+    </div>
+
+    <div class="assignment-stat">
+        <span>Overdue</span>
+        <h2 class="red-text">1</h2>
+    </div>
+
+</div>
+
+<!-- Assignment List -->
+<div class="assignment-section">
+
+    <div class="assignment-heading">
+        <h2>All Assignments</h2>
+        <span>Academic Year 2026-27</span>
+    </div>
+
+    <!-- Assignment 1 -->
+    <div class="assignment-card">
+        <div class="assignment-top">
+            <div>
+                <span class="subject-tag">Database Management Systems</span>
+                <h3>SQL Queries and Database Design</h3>
+            </div>
+            <span class="assignment-status submitted">Submitted</span>
+        </div>
+
+        <p class="assignment-description">
+            Design a student database and write SQL queries using
+            SELECT, JOIN, GROUP BY and aggregate functions.
+        </p>
+
+        <div class="assignment-meta">
+            <span>Due Date: 20 December 2026</span>
+            <span>Faculty: DBMS Faculty</span>
+            <span>Priority: High</span>
+        </div>
+    </div>
+
+    <!-- Assignment 2 -->
+    <div class="assignment-card">
+        <div class="assignment-top">
+            <div>
+                <span class="subject-tag">Machine Learning</span>
+                <h3>Implement Linear Regression</h3>
+            </div>
+            <span class="assignment-status pending">Pending</span>
+        </div>
+
+        <p class="assignment-description">
+            Implement a linear regression model using Python and
+            explain the prediction results with suitable graphs.
+        </p>
+
+        <div class="assignment-meta">
+            <span>Due Date: 28 December 2026</span>
+            <span>Faculty: ML Faculty</span>
+            <span>Priority: High</span>
+        </div>
+    </div>
+
+    <!-- Assignment 3 -->
+    <div class="assignment-card">
+        <div class="assignment-top">
+            <div>
+                <span class="subject-tag">Computer Networks</span>
+                <h3>Study of Network Protocols</h3>
+            </div>
+            <span class="assignment-status overdue">Overdue</span>
+        </div>
+
+        <p class="assignment-description">
+            Explain TCP, UDP, HTTP and FTP protocols with their
+            working principles and applications.
+        </p>
+
+        <div class="assignment-meta">
+            <span>Due Date: 15 December 2026</span>
+            <span>Faculty: CN Faculty</span>
+            <span>Priority: Medium</span>
+        </div>
+    </div>
+
+    <!-- Assignment 4 -->
+    <div class="assignment-card">
+        <div class="assignment-top">
+            <div>
+                <span class="subject-tag">Software Engineering</span>
+                <h3>Software Development Life Cycle</h3>
+            </div>
+            <span class="assignment-status submitted">Submitted</span>
+        </div>
+
+        <p class="assignment-description">
+            Describe the different phases of SDLC and compare
+            Waterfall and Agile development models.
+        </p>
+
+        <div class="assignment-meta">
+            <span>Due Date: 18 December 2026</span>
+            <span>Faculty: SE Faculty</span>
+            <span>Priority: Medium</span>
+        </div>
+    </div>
+
+    <!-- Assignment 5 -->
+    <div class="assignment-card">
+        <div class="assignment-top">
+            <div>
+                <span class="subject-tag">Python Programming</span>
+                <h3>Student Management System</h3>
+            </div>
+            <span class="assignment-status pending">Pending</span>
+        </div>
+
+        <p class="assignment-description">
+            Develop a basic student management application using
+            Python with CRUD operations and file handling.
+        </p>
+
+        <div class="assignment-meta">
+            <span>Due Date: 30 December 2026</span>
+            <span>Faculty: Python Faculty</span>
+            <span>Priority: High</span>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

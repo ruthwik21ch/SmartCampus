@@ -1,0 +1,40 @@
+ {% extends 'login/base.html' %}
+
+{% block title %}Dashboard | SmartCampus{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="welcome-panel">
+    <div>
+        <h1>Welcome back, {% if student %}{{ student.name }}{% else %}{{ request.user.get_full_name|default:request.user.username }}{% endif %}!</h1>
+        <p>Here is your campus overview.</p>
+    </div>
+</div>
+
+{% if request.user.is_staff %}
+<div class="dashboard-grid">
+    <article class="stat-card"><span class="stat-label">Total Students</span><strong>{{ total_students }}</strong><span class="stat-note">Registered student records</span></article>
+    <article class="stat-card"><span class="stat-label">Portal</span><strong>Admin</strong><span class="stat-note">Management access enabled</span></article>
+    <article class="stat-card"><span class="stat-label">Status</span><strong>Active</strong><span class="stat-note">SmartCampus is running</span></article>
+</div>
+<div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <a class="action-card" href="{% url 'add_student' %}"><span>＋</span><div><strong>Add a student</strong><small>Create a student record</small></div></a>
+    <a class="action-card" href="{% url 'student_list' %}"><span>☷</span><div><strong>View student list</strong><small>Search and manage records</small></div></a>
+</div>
+{% elif student %}
+<div class="dashboard-grid">
+    <article class="stat-card"><span class="stat-label">Roll Number: </span><strong class="student-value">{{ student.roll_number }}</strong><span class="stat-note">Your student ID: </span></article>
+    <article class="stat-card"><span class="stat-label">Department: </span><strong class="student-value">{{ student.department }}</strong><span class="stat-note">Academic department: </span></article>
+    <article class="stat-card"><span class="stat-label">Academic Year: </span><strong>{{ student.year }}</strong><span class="stat-note">span></article>
+</div>
+<div class="profile-card">
+    <h2>My Profile</h2>
+    <div class="profile-details"><p><span>Full Name: </span><strong>{{ student.name }}</strong></p><p><span>Email: </span><strong>{{ student.email }}</strong></p><p><span>Phone: </span><strong>{{ student.phone }}</strong></p></div>
+</div>
+
+
+{% else %}
+<div class="profile-card"><h2>Student profile not linked</h2><p>Your account is active, but no student profile is associated with it. Please contact the campus administrator.</p></div>
+{% endif %}
+{% endblock %}

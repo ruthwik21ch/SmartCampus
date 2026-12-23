@@ -1,0 +1,167 @@
+
+{% extends 'login/base.html' %}
+
+{% block title %}Timetable | SmartCampus{% endblock %}
+{% block page_heading %}Timetable{% endblock %}
+
+{% block content %}
+
+<div class="welcome-panel">
+    <div>
+        <h1>Class Timetable</h1>
+        <p>View your weekly class schedule and lecture timings.</p>
+    </div>
+</div>
+
+<div class="timetable-info">
+    <div>
+        <span>Academic Year</span>
+        <h3>2026 - 2027</h3>
+    </div>
+    <div>
+        <span>Semester</span>
+        <h3>III - II</h3>
+    </div>
+    <div>
+        <span>Section</span>
+        <h3>CSE - A</h3>
+    </div>
+</div>
+
+<div class="timetable-container">
+    <div class="timetable-heading">
+        <h2>Weekly Schedule</h2>
+        <span>Monday - Saturday</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="class-timetable">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>9:00 - 10:00</th>
+                    <th>10:00 - 11:00</th>
+                    <th>11:00 - 11:15</th>
+                    <th>11:15 - 12:15</th>
+                    <th>12:15 - 1:15</th>
+                    <th>1:15 - 2:00</th>
+                    <th>2:00 - 3:00</th>
+                    <th>3:00 - 4:00</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <th>Monday</th>
+                    <td class="s-dbms">DBMS</td>
+                    <td class="s-python">Python</td>
+                    <td rowspan="6" class="break-cell">BREAK</td>
+                    <td class="s-ml">ML</td>
+                    <td class="s-cn">CN</td>
+                    <td rowspan="6" class="lunch-cell">LUNCH</td>
+                    <td class="s-dbms">DBMS Lab</td>
+                    <td class="s-dbms">DBMS Lab</td>
+                </tr>
+
+                <tr>
+                    <th>Tuesday</th>
+                    <td class="s-ml">ML</td>
+                    <td class="s-cn">CN</td>
+                    <td class="s-python">Python</td>
+                    <td class="s-se">SE</td>
+                    <td class="s-python">Python Lab</td>
+                    <td class="s-python">Python Lab</td>
+                </tr>
+
+                <tr>
+                    <th>Wednesday</th>
+                    <td class="s-se">SE</td>
+                    <td class="s-dbms">DBMS</td>
+                    <td class="s-cn">CN</td>
+                    <td class="s-ml">ML</td>
+                    <td>Library</td>
+                    <td>Sports</td>
+                </tr>
+
+                <tr>
+                    <th>Thursday</th>
+                    <td class="s-python">Python</td>
+                    <td class="s-ml">ML</td>
+                    <td class="s-dbms">DBMS</td>
+                    <td class="s-se">SE</td>
+                    <td class="s-cn">CN Lab</td>
+                    <td class="s-cn">CN Lab</td>
+                </tr>
+
+                <tr>
+                    <th>Friday</th>
+                    <td class="s-cn">CN</td>
+                    <td class="s-se">SE</td>
+                    <td class="s-python">Python</td>
+                    <td class="s-dbms">DBMS</td>
+                    <td>Project Work</td>
+                    <td>Project Work</td>
+                </tr>
+
+                <tr>
+                    <th>Saturday</th>
+                    <td class="s-dbms">DBMS</td>
+                    <td class="s-ml">ML</td>
+                    <td class="s-se">SE</td>
+                    <td class="s-python">Python</td>
+                    <td>Seminar</td>
+                    <td>Mentoring</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Subject Details -->
+<div class="subject-details">
+    <h2>Subject Information</h2>
+
+    <div class="subject-grid">
+        <div class="subject-item">
+            <span class="subject-color dbms"></span>
+            <div>
+                <strong>DBMS</strong>
+                <p>Database Management Systems</p>
+            </div>
+        </div>
+
+        <div class="subject-item">
+            <span class="subject-color python"></span>
+            <div>
+                <strong>Python</strong>
+                <p>Python Programming</p>
+            </div>
+        </div>
+
+        <div class="subject-item">
+            <span class="subject-color ml"></span>
+            <div>
+                <strong>ML</strong>
+                <p>Machine Learning</p>
+            </div>
+        </div>
+
+        <div class="subject-item">
+            <span class="subject-color cn"></span>
+            <div>
+                <strong>CN</strong>
+                <p>Computer Networks</p>
+            </div>
+        </div>
+
+        <div class="subject-item">
+            <span class="subject-color se"></span>
+            <div>
+                <strong>SE</strong>
+                <p>Software Engineering</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

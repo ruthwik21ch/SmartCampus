@@ -1,0 +1,91 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SmartCampus{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="{% static 'login/style.css' %}?v=20">
+</head>
+<body class="app-body">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>SmartCampus</h2>
+            <p>Sree Chaitanya College</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                Dashboard
+            </a>
+
+            {% if not request.user.is_staff %}
+            <a href="{% url 'attendance' %}" class="{% if request.resolver_match.url_name == 'attendance' %}active{% endif %}">
+                Attendance
+            </a>
+            <a href="{% url 'assignments' %}" class="{% if request.resolver_match.url_name == 'assignments' %}active{% endif %}">
+                Assignments
+            </a>
+            <a href="{% url 'timetable' %}" class="{% if request.resolver_match.url_name == 'timetable' %}active{% endif %}">
+                Timetable
+            </a>
+            <a href="{% url 'campus_notices' %}" class="{% if request.resolver_match.url_name == 'campus_notices' %}active{% endif %}">
+                Campus Notices
+            </a>
+            {% endif %}
+
+            {% if request.user.is_staff %}
+            <a href="{% url 'add_student' %}" class="{% if request.resolver_match.url_name == 'add_student' %}active{% endif %}">
+                Add Student
+            </a>
+            <a href="{% url 'student_list' %}" class="{% if request.resolver_match.url_name == 'student_list' %}active{% endif %}">
+                Student List
+            </a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-link">Log out</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h3>{% block page_heading %}Dashboard{% endblock %}</h3>
+                
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="system-message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+    </main>
+
+</body>
+</html>

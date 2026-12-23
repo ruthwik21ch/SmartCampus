@@ -1,0 +1,70 @@
+
+{% extends 'login/base.html' %}
+
+{% block title %}Add Student | SmartCampus{% endblock %}
+{% block page_heading %}Add Student{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <h2>Register New Student</h2>
+    <p class="form-description">Enter the student's academic and personal details.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="student-form-grid">
+
+            <div class="form-group">
+                <label for="roll_number">Roll Number</label>
+                <input type="text" name="roll_number" id="roll_number" value="{{ form_data.roll_number }}" required placeholder="Enter roll number">
+            </div>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" name="name" id="name" value="{{ form_data.name }}" required placeholder="Enter full name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" name="email" id="email" value="{{ form_data.email }}" required placeholder="Enter email">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" name="phone" id="phone" value="{{ form_data.phone }}" required placeholder="Enter phone number">
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select name="department" id="department" required>
+                    <option value="">Select Department</option>
+                    <option value="CSE" {% if form_data.department == "CSE" %}selected{% endif %}>Computer Science Engineering</option>
+                    <option value="ECE" {% if form_data.department == "ECE" %}selected{% endif %}>Electronics and Communication</option>
+                    <option value="EEE" {% if form_data.department == "EEE" %}selected{% endif %}>Electrical and Electronics</option>
+                    <option value="MECH" {% if form_data.department == "MECH" %}selected{% endif %}>Mechanical Engineering</option>
+                    <option value="CIVIL" {% if form_data.department == "CIVIL" %}selected{% endif %}>Civil Engineering</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="year">Year</label>
+                <select name="year" id="year" required>
+                    <option value="">Select Year</option>
+                    <option value="1" {% if form_data.year == "1" %}selected{% endif %}>1st Year</option>
+                    <option value="2" {% if form_data.year == "2" %}selected{% endif %}>2nd Year</option>
+                    <option value="3" {% if form_data.year == "3" %}selected{% endif %}>3rd Year</option>
+                    <option value="4" {% if form_data.year == "4" %}selected{% endif %}>4th Year</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-login">Register Student</button>
+            <a href="{% url 'student_list' %}" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

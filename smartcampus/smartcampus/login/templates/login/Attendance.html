@@ -1,0 +1,64 @@
+
+{% extends 'login/base.html' %}
+
+{% block title %}Attendance | SmartCampus{% endblock %}
+{% block page_heading %}Attendance{% endblock %}
+
+{% block content %}
+
+<div class="welcome-panel">
+    <div>
+        <h1>Attendance Overview</h1>
+        <p>Track your attendance and class participation.</p>
+    </div>
+</div>
+
+<!-- Attendance Summary -->
+<div class="attendance-grid">
+
+    <div class="attendance-card">
+        <p>Total Conducted Classes</p>
+        <h2>120</h2>
+        <span>Classes conducted</span>
+    </div>
+
+    <div class="attendance-card">
+        <p>Attended Classes</p>
+        <h2>102</h2>
+        <span>Classes attended</span>
+    </div>
+
+    <div class="attendance-card">
+        <p>Missed Classes</p>
+        <h2>18</h2>
+        <span>Classes missed</span>
+    </div>
+
+    <div class="attendance-card">
+        <p>Attendance Percentage</p>
+        <h2>85%</h2>
+        <span>Overall attendance</span>
+    </div>
+
+</div>
+
+<!-- Attendance Progress -->
+<div class="attendance-details">
+    <h2>Overall Attendance</h2>
+    <p>Your current attendance percentage</p>
+
+    <div class="attendance-progress">
+        <div class="attendance-progress-fill" style="width: 85%;"></div>
+    </div>
+
+    <div class="attendance-progress-info">
+        <strong>85% Attendance</strong>
+        <span>Required: 75%</span>
+    </div>
+
+    <div class="attendance-message">
+        ✓ Your attendance is above the minimum required percentage.
+    </div>
+</div>
+
+{% endblock %}

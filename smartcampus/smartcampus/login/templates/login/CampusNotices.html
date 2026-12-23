@@ -1,0 +1,171 @@
+
+{% extends 'login/base.html' %}
+
+{% block title %}Campus Notices | SmartCampus{% endblock %}
+{% block page_heading %}Campus Notices{% endblock %}
+
+{% block content %}
+
+<div class="welcome-panel">
+    <div>
+        <h1>Campus Notices</h1>
+        <p>Stay updated with the latest campus announcements and events.</p>
+    </div>
+</div>
+
+<!-- Notice Summary -->
+<div class="notice-summary">
+    <div class="notice-stat">
+        <span>Total Notices</span>
+        <h2>6</h2>
+    </div>
+
+    <div class="notice-stat">
+        <span>Important Notices</span>
+        <h2 class="notice-red">2</h2>
+    </div>
+
+    <div class="notice-stat">
+        <span>Upcoming Events</span>
+        <h2 class="notice-blue">2</h2>
+    </div>
+</div>
+
+<!-- Notices -->
+<div class="notices-container">
+
+    <div class="notices-heading">
+        <h2>Latest Announcements</h2>
+        <span>Academic Year 2026-27</span>
+    </div>
+
+    <!-- Notice 1 -->
+    <div class="notice-card important-notice">
+        <div class="notice-card-header">
+            <span class="notice-category important">Important</span>
+            <span class="notice-date">23 December 2026</span>
+        </div>
+
+        <h3>Semester Examination Schedule Released</h3>
+
+        <p>
+            The college has announced the semester examination schedule.
+            Students are requested to check the examination timetable
+            and prepare accordingly.
+        </p>
+
+        <div class="notice-footer">
+            <span>Published by: Examination Branch</span>
+            <span class="notice-priority">High Priority</span>
+        </div>
+    </div>
+
+    <!-- Notice 2 -->
+    <div class="notice-card">
+        <div class="notice-card-header">
+            <span class="notice-category event">Event</span>
+            <span class="notice-date">22 December 2026</span>
+        </div>
+
+        <h3>Technical Fest Registration Open</h3>
+
+        <p>
+            Registrations are open for the annual technical fest.
+            Students can participate in coding competitions,
+            project exhibitions, quizzes and technical events.
+        </p>
+
+        <div class="notice-footer">
+            <span>Published by: Student Activity Cell</span>
+            <span class="notice-priority normal">Medium Priority</span>
+        </div>
+    </div>
+
+    <!-- Notice 3 -->
+    <div class="notice-card">
+        <div class="notice-card-header">
+            <span class="notice-category academic">Academic</span>
+            <span class="notice-date">20 December 2026</span>
+        </div>
+
+        <h3>Internal Assessment Results</h3>
+
+        <p>
+            Internal assessment results are available through
+            the student portal. Students are requested to review
+            their marks and contact their respective faculty
+            for any discrepancies.
+        </p>
+
+        <div class="notice-footer">
+            <span>Published by: Academic Department</span>
+            <span class="notice-priority normal">Medium Priority</span>
+        </div>
+    </div>
+
+    <!-- Notice 4 -->
+    <div class="notice-card">
+        <div class="notice-card-header">
+            <span class="notice-category general">General</span>
+            <span class="notice-date">18 December 2026</span>
+        </div>
+
+        <h3>Library Working Hours Updated</h3>
+
+        <p>
+            The central library will follow revised working hours.
+            Students can access library facilities from 9:00 AM
+            to 5:00 PM on working days.
+        </p>
+
+        <div class="notice-footer">
+            <span>Published by: Library Department</span>
+            <span class="notice-priority normal">Normal</span>
+        </div>
+    </div>
+
+    <!-- Notice 5 -->
+    <div class="notice-card">
+        <div class="notice-card-header">
+            <span class="notice-category event">Event</span>
+            <span class="notice-date">16 December 2026</span>
+        </div>
+
+        <h3>Placement Training Programme</h3>
+
+        <p>
+            A placement training programme covering aptitude,
+            logical reasoning, programming and technical interviews
+            will be conducted for eligible final-year students.
+        </p>
+
+        <div class="notice-footer">
+            <span>Published by: Training and Placement Cell</span>
+            <span class="notice-priority">High Priority</span>
+        </div>
+    </div>
+
+    <!-- Notice 6 -->
+    <div class="notice-card">
+        <div class="notice-card-header">
+            <span class="notice-category general">General</span>
+            <span class="notice-date">15 December 2026</span>
+        </div>
+
+        <h3>College ID Card Mandatory</h3>
+
+        <p>
+            All students are instructed to carry their college
+            identity cards while entering the campus.
+            Security personnel will verify ID cards at the entrance.
+        </p>
+
+        <div class="notice-footer">
+            <span>Published by: College Administration</span>
+            <span class="notice-priority normal">Normal</span>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
